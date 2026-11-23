@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pansharp-bench"
+version = "0.1.0"
+description = "Seven classical pansharpening methods scored against synthetic ground truth under the Wald protocol."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "pansharp-bench contributors" }]
+keywords = ["pansharpening", "image-fusion", "remote-sensing", "psnr", "ssim", "sam", "ergas"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: TypeScript",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pillow>=10"]
+
+[project.scripts]
+pansharp = "pansharp.cli:main"
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "mypy>=1.10", "types-pillow"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pansharp"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+# numpy/scipy typing turns every array expression into Any; strict return checks
+# would only measure how good the third-party stubs are.
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["scipy.*"]
+ignore_missing_imports = true

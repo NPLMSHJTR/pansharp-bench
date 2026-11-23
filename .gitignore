@@ -1,0 +1,10 @@
+pansharp-run/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.ruff_cache/
+.mypy_cache/
+node_modules/
